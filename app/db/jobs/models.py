@@ -29,8 +29,13 @@ class Job(Base, CoreBase):
     roles = relationship(
         "Role", secondary="job_role_mappings", back_populates="jobs"
     )
-    application_url = relationship("ApplicationUrl", backref="jobs")
+    application_url = relationship(
+        "ApplicationUrl", lazy="subquery", backref="jobs"
+    )
     is_template = Column(Boolean, default=False)
+    use_cases = relationship(
+        "UseCase", secondary="use_cases_mappings", back_populates="jobs"
+    )
 
     @property
     def role_ids(self) -> List[int]:
