@@ -1,9 +1,11 @@
+from typing import List
+from app.db.programs.schemas import ProgramOut
 from pydantic import BaseModel
 from datetime import datetime
 
 
 class PortfolioBase(BaseModel):
-    title: str
+    name: str
     team_id: int = None
     is_active: int = None
     description: str = None
@@ -12,19 +14,20 @@ class PortfolioBase(BaseModel):
     is_deleted: bool = None
     created_by: int = None
     updated_by: int = None
-    created_at: datetime = None
-    updated_at: datetime = None
 
 
 class PortfolioOut(PortfolioBase):
     id: int
+    created_at: datetime = None
+    updated_at: datetime = None
+    programs: List[ProgramOut] = []
 
     class Config:
         orm_mode = True
 
 
 class PortfolioCreate(PortfolioBase):
-    title: str
+    name: str
     team_id: int = None
     description: str = None
     created_by: int = None
