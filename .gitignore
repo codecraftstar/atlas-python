@@ -81,7 +81,6 @@ celerybeat-schedule
 *.sage.py
 
 # Environments
-.env
 .venv
 env/
 venv/
@@ -107,5 +106,6 @@ compose/remote/env/
 .idea/
 
 # vscode editor
-.vscode/
 .DS_Store
+config.bat
+node_modules
